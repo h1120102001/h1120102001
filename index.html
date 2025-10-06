@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PFCバランス計算ツール</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>PFCバランス計算ツール</h1>
+
+    <label>現在の体重(kg)</label>
+    <input type="number" id="weight" placeholder="例：70">
+
+    <label>目標体重(kg)</label>
+    <input type="number" id="targetWeight" placeholder="例：65">
+
+    <label>身長(cm)</label>
+    <input type="number" id="height" placeholder="例：175">
+
+    <label>活動レベル</label>
+    <select id="activity">
+      <option value="">選択してください</option>
+      <option value="1.2">低い（デスクワーク中心）</option>
+      <option value="1.55">普通（軽い運動あり）</option>
+      <option value="1.75">高い（運動習慣あり）</option>
+    </select>
+
+    <button id="calcBtn">計算する</button>
+
+    <div id="result"></div>
+
+    <div id="chartWrapper">
+      <canvas id="pfcChart"></canvas>
+    </div>
+
+    <div id="meal"></div>
+  </div>
+
+  <div id="background"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

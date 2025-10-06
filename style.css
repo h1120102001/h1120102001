@@ -1,0 +1,125 @@
+body {
+  font-family: "Noto Sans JP", sans-serif;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  overflow-x: hidden;
+  margin: 0;
+  position: relative;
+  background: #74ebd5;
+}
+
+/* 🌈 光が流れるような背景アニメーション */
+#background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(120deg, #74ebd5, #ACB6E5, #74ebd5);
+  background-size: 400% 400%;
+  animation: gradientFlow 25s ease infinite;
+  z-index: -2;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ✨ 透明感カード */
+.container {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 30px;
+  width: 90%;
+  max-width: 700px;
+  text-align: center;
+  margin-top: 40px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* カードふわっと浮く */
+.container:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+}
+
+label {
+  display: block;
+  text-align: left;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  margin-top: 5px;
+  margin-bottom: 15px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.6);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+  font-size: 16px;
+  transition: 0.25s ease;
+}
+
+/* 入力欄ふわっと */
+input:focus, select:focus {
+  transform: scale(1.03);
+  box-shadow: 0 0 8px rgba(0,170,255,0.4);
+  outline: none;
+}
+
+button {
+  background-color: #00aaff;
+  color: #fff;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+button:hover {
+  background-color: #008ecc;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,170,255,0.3);
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+#chartWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px auto;
+  width: 100%;
+}
+canvas {
+  width: 300px !important;
+  height: 300px !important;
+}
+
+/* 🖼 食事画像ふわっと浮く効果 */
+.meal-img {
+  width: 100%;
+  max-width: 360px;
+  border-radius: 16px;
+  margin-top: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.meal-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
